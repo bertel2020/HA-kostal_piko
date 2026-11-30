@@ -2,7 +2,7 @@
 
 *[🇩🇪 Deutsche Version](CHANGELOG.md)*
 
-## Unreleased
+## 2.8.2 – 2026-11-30
 
 **Fixed**
 - **Standby:** If the inverter shows the placeholder "x x x" for total or daily energy, these two sensors are now "unknown" instead of 0. The total energy no longer drops to 0 and the Energy dashboard shows no false spike. Power and voltages stay at 0 in standby.

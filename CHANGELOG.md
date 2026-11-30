@@ -2,7 +2,7 @@
 
 *[🇬🇧 English version](CHANGELOG.en.md)*
 
-## Unveröffentlicht
+## 2.8.2 – 2026-11-30
 
 **Behoben**
 - **Standby:** Zeigt der Wechselrichter bei Gesamt- oder Tagesenergie den Platzhalter „x x x“, sind diese beiden Sensoren jetzt „unbekannt“ statt 0. So fällt der Gesamtertrag nicht auf 0 zurück und das Energie-Dashboard zeigt keinen falschen Ausschlag. Leistung und Spannungen bleiben im Standby bei 0.
