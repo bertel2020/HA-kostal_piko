@@ -26,7 +26,7 @@
 
 <p align="center"><em><a href="README.en.md">🇬🇧 English version</a></em></p>
 
-Eine über die Oberfläche konfigurierbare Home-Assistant-Custom-Integration für **Kostal-Piko-Wechselrichter** mit Weboberfläche. Sie liest die Werte der Weboberfläche des Wechselrichters (`/index.fhtml`) mit einem eigenen asynchronen Client aus (das Auslesen der Seiten beruht auf der Bibliothek [`kostalpiko`](https://github.com/rcasula/kostalpiko), siehe [Danksagung](#danksagung)) und stellt sie als `sensor`-Entitäten bereit. Die Integration nutzt einen Config-Flow, einen gemeinsam genutzten `DataUpdateCoordinator` und typisierte Sensoren mit `device_class` und `state_class` – damit funktionieren Langzeitstatistiken und das Energie-Dashboard.
+Eine über die Oberfläche konfigurierbare Home-Assistant-Custom-Integration für **Kostal-Piko-Wechselrichter der ersten Generation (PIKO 3.0–10.1)** mit Weboberfläche (nicht PIKO IQ / PLENTICORE plus). Sie liest die Werte der Weboberfläche des Wechselrichters (`/index.fhtml`) mit einem eigenen asynchronen Client aus (das Auslesen der Seiten beruht auf der Bibliothek [`kostalpiko`](https://github.com/rcasula/kostalpiko), siehe [Danksagung](#danksagung)) und stellt sie als `sensor`-Entitäten bereit. Die Integration nutzt einen Config-Flow, einen gemeinsam genutzten `DataUpdateCoordinator` und typisierte Sensoren mit `device_class` und `state_class` – damit funktionieren Langzeitstatistiken und das Energie-Dashboard.
 
 Dieses Projekt baut auf [rcasula/kostalpiko-homeassistant](https://github.com/rcasula/kostalpiko-homeassistant) auf (siehe [Danksagung](#danksagung)). Entity-IDs und `unique_id` der bestehenden Sensoren sind unverändert, sodass sich die Integration ohne Verlust von Verlauf und Statistiken austauschen lässt (siehe [Umstieg vom Upstream-Repository](#umstieg-vom-upstream-repository)).
 
@@ -37,9 +37,15 @@ Dieses Projekt baut auf [rcasula/kostalpiko-homeassistant](https://github.com/rc
 
 ## Unterstützte Geräte
 
-Die Integration liest die ältere Weboberfläche der Piko-Wechselrichter („PV Webserver“ mit den Seiten `index.fhtml`, `BA.fhtml` und `Solar2.fhtml`). Getestet ist sie mit einem **PIKO 10.1** mit drei Strings. Als Beispielseiten sind in den Tests außerdem Geräte mit einem bis drei Strings und ein bis drei Phasen abgedeckt.
+Diese Integration ist für die **erste Generation der Kostal-Piko-Wechselrichter** gedacht, also die klassische Piko-Reihe **PIKO 3.0 bis 10.1** (z. B. PIKO 10.1). Diese Geräte haben die ältere Weboberfläche („PV Webserver“ mit den Seiten `index.fhtml`, `BA.fhtml` und `Solar2.fhtml`, Standard-Zugang `pvserver` / `pvwr`), die hier ausgelesen wird. Getestet ist sie mit einem **PIKO 10.1** mit drei Strings. Als Beispielseiten sind in den Tests außerdem Geräte mit einem bis drei Strings und ein bis drei Phasen abgedeckt.
 
-**Nicht unterstützt** sind Geräte mit einer anderen Weboberfläche. In einer Meldung im ursprünglichen Repository zeigt ein **Piko 17** eine moderne Webanwendung statt dieser Seiten. Bei sehr alten Geräten (z. B. einem Piko 8.3 von 2008) ist unklar, ob sie dieselbe Struktur haben.
+**Nicht unterstützt** sind Geräte mit einer anderen Schnittstelle:
+
+- **PIKO IQ und PLENTICORE plus** (neuere Generation mit moderner Weboberfläche und JSON-/Modbus-Schnittstelle). Dafür gibt es die Home-Assistant-Kernintegration [Kostal Plenticore Solar Inverter](https://www.home-assistant.io/integrations/kostal_plenticore/).
+- **Weitere Modelle mit moderner Webanwendung**, etwa der **PIKO 17** (nach einer Meldung im ursprünglichen Repository), und die Reihe **PIKO 10–20**.
+- **Kostal Smart Energy Meter (KSEM)** und andere Kostal-Geräte, die keine Wechselrichter dieser Reihe sind.
+
+Bei sehr alten Geräten (z. B. einem PIKO 8.3 von 2008) ist unklar, ob sie dieselbe Struktur haben. Im Zweifel hilft ein Blick in die Weboberfläche: Zeigt sie die schlichte Seite mit Aktuell-, Gesamt- und Tagesertrag (`/index.fhtml`), passt sie zu dieser Integration.
 
 Erkennt die Integration die Seiten eines Wechselrichters nicht, meldet die Einrichtung „Dieser Wechselrichter wird nicht unterstützt“. Eröffne dann ein [Issue](https://github.com/bertel2020/HA-kostal_piko/issues) und hänge die Seiten `index.fhtml` und `Solar2.fhtml` an (speichere sie im Browser und entferne vorher die Seriennummer). Mit dem Skript `scripts/check_inverter.py` lässt sich ein Wechselrichter außerdem ohne Home Assistant auslesen.
 

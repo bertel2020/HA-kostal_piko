@@ -26,7 +26,7 @@
 
 <p align="center"><em><a href="README.md">🇩🇪 Deutsche Version</a></em></p>
 
-A UI-configurable Home Assistant custom integration for **Kostal Piko inverters** with a web interface. It reads the values of the inverter's web interface (`/index.fhtml`) with its own asynchronous client (reading the pages is based on the [`kostalpiko`](https://github.com/rcasula/kostalpiko) library, see [Acknowledgements](#acknowledgements)) and exposes them as `sensor` entities. The integration uses a config flow, a shared `DataUpdateCoordinator` and typed sensors with `device_class` and `state_class` – so long-term statistics and the Energy dashboard work.
+A UI-configurable Home Assistant custom integration for **Kostal Piko inverters of the first generation (PIKO 3.0–10.1)** with a web interface (not PIKO IQ / PLENTICORE plus). It reads the values of the inverter's web interface (`/index.fhtml`) with its own asynchronous client (reading the pages is based on the [`kostalpiko`](https://github.com/rcasula/kostalpiko) library, see [Acknowledgements](#acknowledgements)) and exposes them as `sensor` entities. The integration uses a config flow, a shared `DataUpdateCoordinator` and typed sensors with `device_class` and `state_class` – so long-term statistics and the Energy dashboard work.
 
 This project builds on [rcasula/kostalpiko-homeassistant](https://github.com/rcasula/kostalpiko-homeassistant) (see [Acknowledgements](#acknowledgements)). Entity IDs and `unique_id` of the existing sensors are unchanged, so the integration can be swapped without losing history or statistics (see [Switching from the upstream repository](#switching-from-the-upstream-repository)).
 
@@ -37,9 +37,15 @@ This project builds on [rcasula/kostalpiko-homeassistant](https://github.com/rca
 
 ## Supported devices
 
-The integration reads the older web interface of the Piko inverters ("PV Webserver" with the pages `index.fhtml`, `BA.fhtml` and `Solar2.fhtml`). It is tested with a **PIKO 10.1** with three strings. The tests also cover sample pages of devices with one to three strings and one to three phases.
+This integration is meant for the **first generation of Kostal Piko inverters**, the classic Piko series **PIKO 3.0 to 10.1** (e.g. the PIKO 10.1). These devices have the older web interface ("PV Webserver" with the pages `index.fhtml`, `BA.fhtml` and `Solar2.fhtml`, default login `pvserver` / `pvwr`) that is read here. It is tested with a **PIKO 10.1** with three strings. The tests also cover sample pages of devices with one to three strings and one to three phases.
 
-**Not supported** are devices with a different web interface. In a report in the original repository a **Piko 17** shows a modern web application instead of these pages. For very old devices (e.g. a Piko 8.3 from 2008) it is unclear whether they have the same structure.
+**Not supported** are devices with a different interface:
+
+- **PIKO IQ and PLENTICORE plus** (newer generation with a modern web interface and a JSON/Modbus interface). Use the Home Assistant core integration [Kostal Plenticore Solar Inverter](https://www.home-assistant.io/integrations/kostal_plenticore/) for these.
+- **Other models with a modern web application**, such as the **PIKO 17** (according to a report in the original repository), and the **PIKO 10–20** series.
+- The **Kostal Smart Energy Meter (KSEM)** and other Kostal devices that are not inverters of this series.
+
+For very old devices (e.g. a PIKO 8.3 from 2008) it is unclear whether they have the same structure. If in doubt, look at the web interface: if it shows the plain page with current power, total and daily energy (`/index.fhtml`), it fits this integration.
 
 If the integration does not recognise the pages of an inverter, the setup reports "This inverter is not supported". Please open an [issue](https://github.com/bertel2020/HA-kostal_piko/issues) and attach the pages `index.fhtml` and `Solar2.fhtml` (save them in the browser and remove the serial number first). The script `scripts/check_inverter.py` also reads an inverter without Home Assistant.
 
