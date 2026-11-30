@@ -79,10 +79,21 @@ def test_other_three_string_layout():
     assert data.get("l3_power") == 1069
 
 
-def test_standby_placeholder_becomes_zero():
+def test_standby_placeholder_is_unknown_in_the_raw_values():
     content = _page("real/index.html").replace(b"  528</td>", b"  x x x</td>", 1)
     assert content != _page("real/index.html")
-    assert parse_index(content)[0] == 0
+    assert parse_index(content)[0] is None
+
+
+def test_standby_placeholder_power_is_zero_but_energy_is_unknown():
+    raw = parse_index(_page("real/index.html"))
+    raw[0] = None  # current_power
+    raw[1] = None  # total_energy
+    raw[2] = None  # daily_energy
+    data = PikoData(raw)
+    assert data.get("current_power") == 0
+    assert data.get("total_energy") is None
+    assert data.get("daily_energy") is None
 
 
 def test_unsupported_layout_is_an_error():

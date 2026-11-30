@@ -214,7 +214,7 @@ async def async_check_connection(
         return None, "could_not_connect"
     except Exception:  # noqa: BLE001
         _LOGGER.exception("Unexpected error while connecting to Kostal inverter")
-        return None, "could_not_connect"
+        return None, "unknown"
 
 
 class KostalConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):

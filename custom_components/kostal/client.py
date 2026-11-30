@@ -86,6 +86,9 @@ _CASTS = {
     "status": str,
 }
 
+# Energy counters: shown as "x x x" in standby, must not become 0.
+_COUNTERS = {"total_energy", "daily_energy"}
+
 # Positions of the values on the BA (own consumption) page.
 _BA_INDICES = {
     "solar_generator_power": 5,
@@ -134,8 +137,13 @@ class PikoData:
         index = self._indices.get(name)
         if index is None:
             return None  # this inverter has no such value (e.g. third string)
+        raw = self._raw[index]
+        if raw is None:
+            # Standby placeholder ("x x x"): energy counters are unknown, so a
+            # total_increasing sensor does not drop to 0; other values are 0.
+            return None if name in _COUNTERS else 0
         try:
-            return _CASTS[name](self._raw[index])
+            return _CASTS[name](raw)
         except (ValueError, TypeError):
             return None
 
@@ -161,7 +169,7 @@ def parse_index(content: bytes) -> list:
         values = []
         for cell in page.xpath("//td[@bgcolor='#FFFFFF']"):
             text = cell.text.strip()
-            values.append(0 if "x x x" in text else text)
+            values.append(None if "x x x" in text else text)
         values.append(page.xpath("/html/body/form/font/table[2]/tr[8]/td[3]")[0].text.strip())
     except (IndexError, AttributeError, etree.LxmlError) as err:
         raise KostalParseError(f"Unexpected main page: {err!r}") from err
