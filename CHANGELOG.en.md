@@ -2,6 +2,12 @@
 
 *[🇩🇪 Deutsche Version](CHANGELOG.md)*
 
+## Unreleased
+
+**Fixed**
+- **Standby:** If the inverter shows the placeholder "x x x" for total or daily energy, these two sensors are now "unknown" instead of 0. The total energy no longer drops to 0 and the Energy dashboard shows no false spike. Power and voltages stay at 0 in standby.
+- **Setup:** An unexpected error now reports "Unexpected error" instead of "Could not connect", with details in the Home Assistant log.
+
 ## 2.8.1 – 2026-11-23
 
 **Fixed**
