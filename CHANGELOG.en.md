@@ -8,6 +8,9 @@
 - **Card editor:** It no longer throws an error when states change while the editor is open, and picks up new values and the language right away.
 - **Card:** Without a valid status (e.g. with `show_outage: false` while the inverter is down) there is no status chip with the raw text "unavailable" any more.
 - **Card, narrow widths:** Labels and values no longer overlap. At phone width the ring is smaller, in narrow columns the ring and the figures are stacked. In the sections layout the card cannot be made narrower than half a section.
+- **Configure:** If you enter a maximum output power or a string power there for the first time, the *Utilization* or *Specific yield* sensor is now added, as during the initial setup. Deselected sensors do not come back while their values were already set.
+- **Reconfigure:** The host example is shown below the field, as during setup, instead of in the label.
+- **README:** The statement about English names now refers to the entity IDs; the displayed sensor names are translated.
 
 ## 2.8.2 – 2026-11-30
 

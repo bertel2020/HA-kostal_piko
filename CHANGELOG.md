@@ -8,6 +8,9 @@
 - **Karte, Editor:** Er wirft keinen Fehler mehr, wenn sich bei geöffnetem Editor Zustände ändern, und übernimmt neue Werte und die Sprache sofort.
 - **Karte:** Ohne gültigen Status (z. B. bei `show_outage: false` und ausgefallenem Wechselrichter) erscheint kein Status-Chip mehr mit dem rohen Text „unavailable“.
 - **Karte, schmale Breiten:** Beschriftungen und Werte überlappen nicht mehr. Auf Handybreite ist der Ring kleiner, in schmalen Spalten stehen Ring und Kennzahlen untereinander. Im Abschnitts-Layout lässt sich die Karte nicht schmaler als einen halben Abschnitt ziehen.
+- **Konfigurieren:** Trägst du dort erstmals eine maximale Ausgangsleistung oder eine String-Leistung ein, werden die Sensoren *Utilization* bzw. *Specific yield* jetzt wie bei der Ersteinrichtung ergänzt. Abgewählte Sensoren kommen bei bereits vorhandenen Werten nicht wieder.
+- **Verbindung ändern:** Das Host-Beispiel steht wie bei der Einrichtung unter dem Feld statt in der Beschriftung.
+- **README:** Die Aussage zu englischen Namen bezieht sich jetzt auf die Entity-IDs; die angezeigten Sensornamen sind übersetzt.
 
 ## 2.8.2 – 2026-11-30
 

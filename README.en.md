@@ -81,7 +81,7 @@ Settings → Devices & Services → Add Integration → **Kostal Piko**.
 
 The next step is the choice of **sensors**. Everything your inverter provides is preselected (for example only the strings and phases that exist). The own-consumption (BA) sensors are only preselected if the inverter reports values for them. The sensors are grouped (power and energy, solar generator, grid, own consumption). Deselect what you do not want.
 
-The last step, **Plant data**, is optional: the **installed power per string** in Wp and the **maximum output power** (throttled AC power) in W. Leave a string you do not use empty (e.g. the third input of a three-string inverter); it then counts as unused. If you enter values, the *Utilization* and *Specific yield* sensors are created automatically. You can change the values later via **Configure** (all three string fields are always shown there).
+The last step, **Plant data**, is optional: the **installed power per string** in Wp and the **maximum output power** (throttled AC power) in W. Leave a string you do not use empty (e.g. the third input of a three-string inverter); it then counts as unused. If you enter values, the *Utilization* and *Specific yield* sensors are created automatically. You can change the values later via **Configure** (all three string fields are always shown there). If you enter a maximum output power or a string power there for the first time, the matching sensor is added as well; if you deselect it later, it stays deselected.
 
 The connection (including the credentials) is checked when saving. If the inverter is unreachable or the credentials are wrong, an error is shown. The same inverter cannot be added twice; its serial number is used as identifier.
 
@@ -113,7 +113,7 @@ One **device** (named after the title, manufacturer Kostal, model and serial num
 | Utilization | `sensor.kostal_piko_utilization` | % | **Calculated:** AC power in percent of the maximum output power (plant data required) |
 | Specific yield | `sensor.kostal_piko_specific_yield` | kWh/kWp | **Calculated:** daily energy per installed kWp (plant data required) |
 
-Sensor names are in English regardless of the UI language. Home Assistant assigns the entity ID once when the entity is first created and keeps it afterwards.
+Entity IDs are in English regardless of the UI language. Home Assistant assigns the entity ID once when the entity is first created and keeps it afterwards.
 
 ### Calculated sensors
 

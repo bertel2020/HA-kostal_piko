@@ -1,4 +1,5 @@
 """Tests for the config and options flow."""
+import pytest
 from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -382,3 +383,79 @@ async def test_options_flow_stores_plant_data(hass, fake_piko):
     assert entry.options["string1_power_wp"] == 4000
     assert entry.options["string2_power_wp"] == 0
     assert entry.options["max_output_power"] == 7000
+
+
+async def _save_options(hass, entry, sensors, **plant):
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {**_nested(sensors), "scan_interval": 30, **plant}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    return entry.options["monitored_conditions"]
+
+
+def _entry(hass, **data):
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        unique_id="SN123",
+        title="kostal_piko",
+        data={**USER_INPUT, "monitored_conditions": ["current_power"], **data},
+    )
+    entry.add_to_hass(hass)
+    return entry
+
+
+@pytest.mark.parametrize(
+    ("plant", "added"),
+    [
+        ({}, []),
+        ({"max_output_power": 7000.0}, ["utilization"]),
+        ({"string2_power_wp": 3000.0}, ["specific_yield"]),
+        (
+            {"string1_power_wp": 5000.0, "max_output_power": 7000.0},
+            ["utilization", "specific_yield"],
+        ),
+    ],
+)
+async def test_options_flow_adds_sensors_for_new_plant_data(hass, fake_piko, plant, added):
+    entry = _entry(hass)
+    sensors = await _save_options(hass, entry, ["current_power"], **plant)
+    assert sensors == ["current_power", *added]
+
+
+async def test_options_flow_does_not_add_a_selected_sensor_twice(hass, fake_piko):
+    entry = _entry(hass)
+    sensors = await _save_options(
+        hass, entry, ["current_power", "utilization"], max_output_power=7000.0
+    )
+    assert sensors == ["current_power", "utilization"]
+
+
+async def test_options_flow_keeps_a_deselected_sensor_away(hass, fake_piko):
+    entry = _entry(hass)
+    plant = {"string1_power_wp": 5000.0, "max_output_power": 7000.0}
+    await _save_options(hass, entry, ["current_power"], **plant)
+
+    # deselected while the values stay, even if they change
+    assert await _save_options(hass, entry, ["current_power"], **plant) == ["current_power"]
+    sensors = await _save_options(
+        hass, entry, ["current_power"],
+        string1_power_wp=5200.0, string2_power_wp=3000.0, max_output_power=6000.0,
+    )  # fmt: skip
+    assert sensors == ["current_power"]
+
+
+async def test_options_flow_knows_the_plant_data_of_the_setup(hass, fake_piko):
+    entry = _entry(hass, max_output_power=7000)
+    sensors = await _save_options(
+        hass, entry, ["current_power"], max_output_power=7000.0, string1_power_wp=5000.0
+    )
+    # only the string value is new
+    assert sensors == ["current_power", "specific_yield"]
+
+
+async def test_options_flow_adds_the_sensor_again_after_the_value_was_removed(hass, fake_piko):
+    entry = _entry(hass, max_output_power=7000)
+    await _save_options(hass, entry, ["current_power"])
+    sensors = await _save_options(hass, entry, ["current_power"], max_output_power=7000.0)
+    assert sensors == ["current_power", "utilization"]
