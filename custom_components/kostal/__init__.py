@@ -40,7 +40,7 @@ from .coordinator import KostalCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
-__version__ = "2.8.2"
+__version__ = "2.8.3"
 
 PLATFORMS = ["sensor", "binary_sensor"]
 
