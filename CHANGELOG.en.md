@@ -2,6 +2,13 @@
 
 *[🇩🇪 Deutsche Version](CHANGELOG.md)*
 
+## Unreleased
+
+**Fixed**
+- **Card editor:** It no longer throws an error when states change while the editor is open, and picks up new values and the language right away.
+- **Card:** Without a valid status (e.g. with `show_outage: false` while the inverter is down) there is no status chip with the raw text "unavailable" any more.
+- **Card, narrow widths:** Labels and values no longer overlap. At phone width the ring is smaller, in narrow columns the ring and the figures are stacked. In the sections layout the card cannot be made narrower than half a section.
+
 ## 2.8.2 – 2026-11-30
 
 **Fixed**

@@ -147,6 +147,11 @@ class KostalPikoCard extends HTMLElement {
     return 3 + (this._config?.show.includes("history") ? 1 : 0) + (this._config?.show.includes("strings") ? 2 : 0) + (this._config?.show.includes("phases") ? 1 : 0);
   }
 
+  // sections view: full width by default, not narrower than half a section
+  getGridOptions() {
+    return { columns: 12, min_columns: 6 };
+  }
+
   static getStubConfig() {
     return { type: "custom:kostal-piko-card" };
   }
@@ -563,7 +568,9 @@ class KostalPikoCard extends HTMLElement {
     const summary = standby && (show.includes("strings") || show.includes("phases")) ? this._standbyTiles() : [];
     const tiles = [...summary, ...this._statsTiles()];
     const kpis = show.includes("kpis") ? this._kpis() : "";
-    const chipText = offline ? this._t("offline") : status?.state;
+    // without a real status there is no chip (never show the raw "unavailable")
+    const statusText = ["unavailable", "unknown"].includes(status?.state) ? "" : status?.state;
+    const chipText = offline ? this._t("offline") : statusText;
     const chipClass = offline ? "warn" : producing ? "on" : "";
     const alert = offline
       ? `<div class="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS.offline}</svg>
@@ -572,7 +579,7 @@ class KostalPikoCard extends HTMLElement {
 
     this.shadowRoot.innerHTML = `<style>
       :host { display: block; }
-      ha-card { padding: 16px; --accent: ${color}; --warn: var(--warning-color, #ffa600); --ok: var(--success-color, #43a047);
+      ha-card { padding: 16px; container-type: inline-size; --accent: ${color}; --warn: var(--warning-color, #ffa600); --ok: var(--success-color, #43a047);
         /* greys derived from the main text, so the hierarchy holds in any theme */
         --dim: color-mix(in srgb, var(--primary-text-color) 58%, transparent);
         --ok-text: color-mix(in srgb, var(--ok) 60%, var(--primary-text-color));
@@ -653,6 +660,33 @@ class KostalPikoCard extends HTMLElement {
       .ico svg { width: 16px; height: 16px; }
       .cursor[hidden], .dot[hidden], .tip[hidden] { display: none; }
       .empty { padding: 8px 0; color: var(--dim); }
+      /* phone width: still side by side, but a smaller ring and columns as wide as their content */
+      @container (min-width: 320px) and (max-width: 369px) {
+        .top { gap: 8px; padding: 10px; }
+        .main-box { min-width: 96px; }
+        .ring { width: 96px; height: 96px; }
+        .kpis { grid-template-columns: repeat(2, auto); justify-content: space-between; column-gap: 8px; }
+        .tiles:not(.three) > .tile { gap: 8px; padding: 10px 8px; }
+      }
+      /* narrow card (width inside the padding): main display above the figures, one tile per line */
+      @container (max-width: 319px) {
+        .top { flex-direction: column; align-items: stretch; }
+        .main-box { align-self: center; }
+        .kpis { flex: none; }
+        .tiles:not(.three) { grid-template-columns: minmax(0, 1fr); }
+        .tiles.three .tile { padding: 8px; }
+      }
+      /* very narrow: one figure per line, string bars below name and value */
+      @container (max-width: 239px) {
+        .kpis { grid-template-columns: minmax(0, 1fr); }
+        .row { flex-wrap: wrap; justify-content: space-between; row-gap: 4px; }
+        .row .bar { order: 1; flex-basis: 100%; }
+        .detail.sub { margin-left: 0; }
+        .tiles.three { gap: 4px; }
+        .tiles.three .tile { padding: 6px 4px; }
+        .tiles.three .value { font-size: 14px; }
+        .axis { flex-wrap: wrap; column-gap: 8px; }
+      }
     </style>
     <ha-card>
       <div class="head"><span class="title">${esc(this._config.name)}</span>
@@ -698,7 +732,9 @@ class KostalPikoCardEditor extends HTMLElement {
   set hass(hass) {
     const previous = this._hass;
     this._hass = hass;
-    if (!previous || !this._config || this._changedSince(previous)) this._render();
+    // the labels depend on the language, everything else ha-form updates itself
+    if (!this._form || previous?.language !== hass.language) this._render();
+    else this._form.hass = hass;
   }
 
   _t(key) {
