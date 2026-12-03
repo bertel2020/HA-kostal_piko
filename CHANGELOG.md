@@ -2,6 +2,13 @@
 
 *[🇬🇧 English version](CHANGELOG.en.md)*
 
+## Unveröffentlicht
+
+**Behoben**
+- **Konfigurieren:** Trägst du dort erstmals eine maximale Ausgangsleistung oder eine String-Leistung ein, werden die Sensoren *Utilization* bzw. *Specific yield* jetzt wie bei der Ersteinrichtung ergänzt. Abgewählte Sensoren kommen bei bereits vorhandenen Werten nicht wieder.
+- **Verbindung ändern:** Das Host-Beispiel steht wie bei der Einrichtung unter dem Feld statt in der Beschriftung.
+- **README:** Die Aussage zu englischen Namen bezieht sich jetzt auf die Entity-IDs; die angezeigten Sensornamen sind übersetzt.
+
 ## 2.8.2 – 2026-11-30
 
 **Behoben**

@@ -418,12 +418,26 @@ class KostalOptionsFlow(config_entries.OptionsFlowWithReload):
 
     async def async_step_init(self, user_input=None):
         """Manage the monitored sensors."""
+        plant = {
+            key: self.config_entry.options.get(key, self.config_entry.data.get(key))
+            for key in (CONF_MAX_OUTPUT_POWER, *(string_wp_key(n) for n in STRINGS))
+        }
         if user_input is not None:
+            values = plant_values(user_input, STRINGS)
+            sensors = flatten_sensors(user_input)
+            # Only values that are new add their sensor, so a sensor the user
+            # has deselected does not come back with every save.
+            had = derived_sensors(plant)
+            sensors += [
+                name
+                for name in derived_sensors(values)
+                if name not in had and name not in sensors
+            ]
             return self.async_create_entry(
                 data={
-                    CONF_MONITORED_CONDITIONS: flatten_sensors(user_input),
+                    CONF_MONITORED_CONDITIONS: sensors,
                     CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
-                    **plant_values(user_input, STRINGS),
+                    **values,
                 }
             )
 
@@ -435,10 +449,6 @@ class KostalOptionsFlow(config_entries.OptionsFlowWithReload):
             CONF_SCAN_INTERVAL,
             self.config_entry.data.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
         )
-        plant = {
-            key: self.config_entry.options.get(key, self.config_entry.data.get(key))
-            for key in (CONF_MAX_OUTPUT_POWER, *(string_wp_key(n) for n in STRINGS))
-        }
         schema = vol.Schema(
             {
                 **await sensor_schema(self.hass, current),

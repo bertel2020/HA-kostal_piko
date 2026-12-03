@@ -2,6 +2,13 @@
 
 *[🇩🇪 Deutsche Version](CHANGELOG.md)*
 
+## Unreleased
+
+**Fixed**
+- **Configure:** If you enter a maximum output power or a string power there for the first time, the *Utilization* or *Specific yield* sensor is now added, as during the initial setup. Deselected sensors do not come back while their values were already set.
+- **Reconfigure:** The host example is shown below the field, as during setup, instead of in the label.
+- **README:** The statement about English names now refers to the entity IDs; the displayed sensor names are translated.
+
 ## 2.8.2 – 2026-11-30
 
 **Fixed**

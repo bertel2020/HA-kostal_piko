@@ -81,7 +81,7 @@ Einstellungen → Geräte & Dienste → Integration hinzufügen → **Kostal Pik
 
 Danach folgt die Auswahl der **Sensoren**. Vorausgewählt ist alles, was dein Wechselrichter liefert (zum Beispiel nur die vorhandenen Strings und Phasen). Die Sensoren für den Eigenverbrauch (BA) sind nur vorausgewählt, wenn der Wechselrichter dafür Werte meldet. Die Sensoren sind in Gruppen geordnet (Leistung und Energie, Solargenerator, Netz, Eigenverbrauch). Nicht gewünschte kannst du abwählen.
 
-Der letzte Schritt **Anlagendaten** ist optional: die **installierte Leistung je String** in Wp und die **maximale Ausgangsleistung** (gedrosselte AC-Leistung) in W. Einen String, den du nicht nutzt (z. B. der dritte Eingang eines Drei-String-Wechselrichters), lässt du leer; er zählt dann als ungenutzt. Wenn du Werte einträgst, werden die Sensoren *Utilization* und *Specific yield* automatisch mit angelegt. Die Werte lassen sich später über **Konfigurieren** ändern (dort werden immer alle drei String-Felder angezeigt).
+Der letzte Schritt **Anlagendaten** ist optional: die **installierte Leistung je String** in Wp und die **maximale Ausgangsleistung** (gedrosselte AC-Leistung) in W. Einen String, den du nicht nutzt (z. B. der dritte Eingang eines Drei-String-Wechselrichters), lässt du leer; er zählt dann als ungenutzt. Wenn du Werte einträgst, werden die Sensoren *Utilization* und *Specific yield* automatisch mit angelegt. Die Werte lassen sich später über **Konfigurieren** ändern (dort werden immer alle drei String-Felder angezeigt). Trägst du dort erstmals eine maximale Ausgangsleistung oder eine String-Leistung ein, wird der passende Sensor ebenfalls ergänzt; wählst du ihn später ab, bleibt er abgewählt.
 
 Beim Speichern wird die Verbindung geprüft (inklusive Zugangsdaten). Ist der Wechselrichter nicht erreichbar oder sind die Zugangsdaten falsch, erscheint ein Fehler. Derselbe Wechselrichter kann nicht doppelt angelegt werden; als Kennung dient seine Seriennummer.
 
@@ -114,7 +114,7 @@ Es wird ein **Gerät** (benannt nach dem Titel, Hersteller Kostal, Modell und Se
 | Utilization | `sensor.kostal_piko_utilization` | % | **Berechnet:** AC-Leistung in Prozent der maximalen Ausgangsleistung (Anlagendaten nötig) |
 | Specific yield | `sensor.kostal_piko_specific_yield` | kWh/kWp | **Berechnet:** Tagesertrag je installiertem kWp (Anlagendaten nötig) |
 
-Die Namen der Sensoren sind englisch, unabhängig von der Oberflächensprache. Die Entity-ID wird von Home Assistant einmalig bei der Erstanlage vergeben und danach beibehalten.
+Die Entity-IDs sind englisch, unabhängig von der Oberflächensprache. Home Assistant vergibt die Entity-ID einmalig bei der Erstanlage und behält sie danach bei.
 
 ### Berechnete Sensoren
 
