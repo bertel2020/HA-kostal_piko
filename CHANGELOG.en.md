@@ -2,7 +2,7 @@
 
 *[🇩🇪 Deutsche Version](CHANGELOG.md)*
 
-## Unreleased
+## 2.8.3 – 2026-12-03
 
 **Fixed**
 - **Card editor:** It no longer throws an error when states change while the editor is open, and picks up new values and the language right away.

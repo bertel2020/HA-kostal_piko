@@ -2,7 +2,7 @@
 
 *[🇬🇧 English version](CHANGELOG.en.md)*
 
-## Unveröffentlicht
+## 2.8.3 – 2026-12-03
 
 **Behoben**
 - **Karte, Editor:** Er wirft keinen Fehler mehr, wenn sich bei geöffnetem Editor Zustände ändern, und übernimmt neue Werte und die Sprache sofort.
