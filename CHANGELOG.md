@@ -2,6 +2,13 @@
 
 *[🇬🇧 English version](CHANGELOG.en.md)*
 
+## Unveröffentlicht
+
+**Behoben**
+- **Karte, Editor:** Er wirft keinen Fehler mehr, wenn sich bei geöffnetem Editor Zustände ändern, und übernimmt neue Werte und die Sprache sofort.
+- **Karte:** Ohne gültigen Status (z. B. bei `show_outage: false` und ausgefallenem Wechselrichter) erscheint kein Status-Chip mehr mit dem rohen Text „unavailable“.
+- **Karte, schmale Breiten:** Beschriftungen und Werte überlappen nicht mehr. Auf Handybreite ist der Ring kleiner, in schmalen Spalten stehen Ring und Kennzahlen untereinander. Im Abschnitts-Layout lässt sich die Karte nicht schmaler als einen halben Abschnitt ziehen.
+
 ## 2.8.2 – 2026-11-30
 
 **Behoben**
