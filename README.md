@@ -4,6 +4,8 @@
 
 <h1 align="center">Kostal Piko</h1>
 
+<p align="center"><a href="https://bertel2020.github.io/projects/kostal-piko.html">Projektseite</a> · <a href="https://bertel2020.github.io/">Alle Home-Assistant-Projekte</a></p>
+
 <p align="center">
   Home-Assistant-Integration für Kostal-Piko-Wechselrichter – Werte aus der Weboberfläche des Wechselrichters, komplett über die Oberfläche einrichtbar.
 </p>
